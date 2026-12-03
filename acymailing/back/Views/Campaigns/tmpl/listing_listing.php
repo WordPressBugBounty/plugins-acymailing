@@ -157,7 +157,7 @@ defined('ABSPATH') || die('Restricted Access');
                                     acym_translation('ACYM_SENDING_DATE').' : '.acym_date($campaign->sending_date, acym_getDateTimeFormat('ACYM_DATE_FORMAT_LC3'))
                                 );
                             } elseif ($data['statusAuto'] === $campaign->sending_type) {
-                                $numberCampaignsGenerated = empty($campaign->sending_params['number_generated']) ? '0' : $campaign->sending_params['number_generated'];
+                                $numberCampaignsGenerated = intval($campaign->sending_params['number_generated'] ?? 0);
                                 echo esc_html(acym_translationSprintf('ACYM_X_CAMPAIGN_GENERATED', $numberCampaignsGenerated));
                             }
                             ?>
@@ -236,14 +236,14 @@ defined('ABSPATH') || die('Restricted Access');
                                 echo '<div class="cell auto"></div></div></div>';
                                 // Is an activated auto campaign
                             } elseif ($data['statusAuto'] === $campaign->sending_type && !$campaign->draft) {
-                                $numberCampaignsGenerated = empty($campaign->sending_params['number_generated']) ? '0' : $campaign->sending_params['number_generated'];
+                                $numberCampaignsGenerated = intval($campaign->sending_params['number_generated'] ?? 0);
                                 $tooltip = acym_translationSprintf('ACYM_X_CAMPAIGN_GENERATED', $numberCampaignsGenerated);
 
                                 $nextTrigger = empty($campaign->sending_params['trigger_text']) ? '' : $campaign->sending_params['trigger_text'];
                                 acym_tooltip(
                                     [
                                         'hoveredText' => '<div class="cell acym__campaign__status__status acym__background-color__purple">
-										<span class="acym__color__white">'.$nextTrigger.'</span>
+										<span class="acym__color__white">'.esc_html($nextTrigger).'</span>
 									</div>',
                                         'textShownInTooltip' => $tooltip,
                                         'classContainer' => 'cell',
@@ -313,7 +313,7 @@ defined('ABSPATH') || die('Restricted Access');
 					<div class="large-1 hide-for-small-only hide-for-medium-only cell text-center">
                         <?php
                         if (($campaign->sent || $data['campaign_type'] === 'campaigns_auto') && !empty($campaign->subscribers) && isset($campaign->open)) {
-                            echo esc_html($campaign->open).'%';
+                            echo esc_html($campaign->open).$campaign->statsUnit;
                         } else {
                             echo '-';
                         }
@@ -322,7 +322,7 @@ defined('ABSPATH') || die('Restricted Access');
 					<div class="large-1 hide-for-small-only hide-for-medium-only cell text-center">
                         <?php
                         if (($campaign->sent || $data['campaign_type'] === 'campaigns_auto') && !empty($campaign->subscribers) && isset($campaign->click)) {
-                            echo esc_html($campaign->click).'%';
+                            echo esc_html($campaign->click).$campaign->statsUnit;
                         } else {
                             echo '-';
                         }

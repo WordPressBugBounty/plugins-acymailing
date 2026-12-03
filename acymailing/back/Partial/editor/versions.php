@@ -38,9 +38,9 @@ $isAbTest = !empty($data['abtest']);
 						<img 
 						class="acym__wysid__edit__versions__selection__element" 
 						acym-data-version="main" 
-						src="'.acym_getFlagByCode($data['main_language']->code).'" 
-						alt="'.$data['main_language']->code.' flag">',
-                    'textShownInTooltip' => $data['main_language']->name,
+						src="'.esc_url(acym_getFlagByCode($data['main_language']->code)).'" 
+						alt="'.esc_attr($data['main_language']->code).' flag">',
+                    'textShownInTooltip' => esc_html($data['main_language']->name),
                 ]
             );
         }
@@ -87,10 +87,10 @@ $isAbTest = !empty($data['abtest']);
 							<i class="acymicon-check acym__wysid__edit__versions__selection__check"></i>
 							<img 
 							class="acym__wysid__edit__versions__selection__element" 
-							acym-data-version="'.$version->code.'" 
-							src="'.acym_getFlagByCode($version->code).'" 
-							alt="'.$version->code.' flag">',
-                        'textShownInTooltip' => $version->name,
+							acym-data-version="'.esc_attr($version->code).'" 
+							src="'.esc_url(acym_getFlagByCode($version->code)).'" 
+							alt="'.esc_attr($version->code).' flag">',
+                        'textShownInTooltip' => esc_html($version->name),
                     ]
                 );
             }

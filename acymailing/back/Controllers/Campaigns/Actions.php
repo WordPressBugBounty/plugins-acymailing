@@ -143,12 +143,19 @@ trait Actions
 
     public function unpause_campaign(): void
     {
+        wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
+
         $id = acym_getVar('int', 'campaignId', 0);
         if (empty($id)) {
             acym_enqueueMessage(acym_translation('ACYM_CAMPAIGN_NOT_FOUND'), 'error');
             $this->listing();
 
             return;
+        }
+
+        $campaignClass = new CampaignClass();
+        if (!$campaignClass->hasUserAccess($id)) {
+            die('Access denied for campaign unpause');
         }
 
         acym_redirect(
@@ -348,14 +355,14 @@ trait Actions
             $status = $campaignClass->send($campaignID);
 
             if ($status) {
-                acym_enqueueMessage(acym_translationSprintf('ACYM_CAMPAIGN_ADDED_TO_QUEUE', $campaign->name, 'info'));
+                acym_enqueueMessage(acym_translationSprintf('ACYM_CAMPAIGN_ADDED_TO_QUEUE', esc_html($campaign->name), 'info'));
             } else {
                 if (empty($campaignClass->errors)) {
                     $notification = [
                         'name' => 'queue_campaign_error',
                         'removable' => 1,
                     ];
-                    acym_enqueueMessage(acym_translationSprintf('ACYM_ERROR_QUEUE_CAMPAIGN', $campaign->name), 'error', true, [$notification]);
+                    acym_enqueueMessage(acym_translationSprintf('ACYM_ERROR_QUEUE_CAMPAIGN', esc_html($campaign->name)), 'error', true, [$notification]);
                 } else {
                     acym_enqueueMessage($campaignClass->errors, 'error');
                 }

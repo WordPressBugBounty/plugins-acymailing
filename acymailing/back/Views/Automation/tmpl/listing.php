@@ -128,13 +128,13 @@ defined('ABSPATH') || die('Restricted Access');
 									<h6 class="cell acym__listing__text">
                                         <?php
                                         $automation->description = empty($automation->description) ? '' : acym_translation($automation->description);
-                                        if (strlen($automation->description) >= 50) {
+                                        if (mb_strlen($automation->description) >= 50) {
                                             acym_tooltip(
                                                 [
-                                                    'hoveredText' => substr($automation->description, 0, 50),
-                                                    'textShownInTooltip' => $automation->description,
+                                                    'hoveredText' => esc_html(mb_substr($automation->description, 0, 50)).'...',
+                                                    'textShownInTooltip' => esc_html($automation->description),
                                                 ]
-                                            ).'...';
+                                            );
                                         } else {
                                             echo esc_html($automation->description);
                                         }

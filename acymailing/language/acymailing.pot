@@ -1,13 +1,46 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AcyMailing 11.1.2\n"
+"Project-Id-Version: AcyMailing 11.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acymailing\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12\n"
+"POT-Creation-Date: 2026-12-02\n"
 "X-Domain: acymailing\n"
 
+
+msgid "These emails are waiting to be sent but our sending service will refuse them until you add an unsubscribe link: %s"
+msgstr ""
+
+msgid "The domain %1$s can't be moved to your new license, it is still used by these websites on your previous license: %2$s"
+msgstr ""
+
+msgid "File name (CSV saved in the AcyMailing logs folder, %Y %m %d %H %i %s are replaced by the date)"
+msgstr ""
+
+msgid "Could not get an OAuth access token, please authenticate your account again in the AcyMailing configuration."
+msgstr ""
+
+msgid "You authenticated with the account %s while your configuration uses %s. Please authenticate again with the same account, otherwise your mail server will refuse the connection."
+msgstr ""
+
+msgid "Your %s authentication could not be renewed automatically. Please authenticate again in the AcyMailing configuration, otherwise it will stop working."
+msgstr ""
+
+msgid "Your profile has been updated"
+msgstr ""
+
+msgid "%s already existing subscribers were ignored because they are not in your lists"
+msgstr ""
+
+msgid "Groups allowed to log in automatically"
+msgstr ""
+
+msgid "Only users whose groups are all in this list can be logged in automatically. Administrators are always excluded."
+msgstr ""
+
+msgid "The connection settings have changed, please enter the password again."
+msgstr ""
 
 msgid "This is an enquiry email via {URL} from:\n{NAME} {EMAIL}\n\n{BODY}"
 msgstr ""
@@ -97,12 +130,6 @@ msgid "Percentage of recipients who opened or clicked, compared to your overall 
 msgstr ""
 
 msgid "In anonymous mode, opens and clicks are counted globally, not per subscriber. This shows the average number of opens or clicks per email sent (e.g. 3.25×), compared to your overall average."
-msgstr ""
-
-msgid "Opens"
-msgstr ""
-
-msgid "Clicks"
 msgstr ""
 
 msgid "Do not track new subscribers by default"

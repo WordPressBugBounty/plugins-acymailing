@@ -23,12 +23,7 @@ defined('ABSPATH') || die('Restricted Access');
 				<div class="grid-x medium-auto small-11 cell align-middle acym__campaign__listing acym__listing__title__container">
 					<div class="cell medium-auto small-7 acym__listing__title acym__campaign__title">
 						<h6 class="acym__listing__title__primary acym_text_ellipsis">
-                            <?php
-                            if (is_numeric($reason)) {
-                                $index = $reason - 1;
-                                $reason = $data['unsubReasons'][$index] ?? $reason;
-                            }
-                            echo esc_html($reason); ?>
+                            <?php echo esc_html($reason); ?>
 						</h6>
 					</div>
 					<div class="cell medium-auto small-7 acym__listing__title acym__campaign__title">

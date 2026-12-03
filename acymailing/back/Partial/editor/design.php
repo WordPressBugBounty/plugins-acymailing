@@ -147,7 +147,7 @@ defined('ABSPATH') || die('Restricted Access');
                 if (empty($oneZone->image)) {
                     echo '<i class="cell acymicon-dashboard"></i>';
                 } else {
-                    echo '<img class="cell saved_zone_image" alt="Logo custom zone" src="'.esc_url(acym_rootURI().$oneZone->image).'" />';
+                    echo '<img class="cell saved_zone_image" alt="Logo custom zone" src="'.esc_url(acym_rootURI().str_replace(DS, '/', $oneZone->image)).'" />';
                 }
                 echo '<div class="cell">'.esc_html($oneZone->name).'</div>';
                 echo '</div>';

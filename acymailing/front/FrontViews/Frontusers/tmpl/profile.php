@@ -15,6 +15,12 @@ $allowedIntroTags = array_merge(SecurityHelper::ALLOWED_HTML_INTRO, [
         'aria-label' => true,
     ],
 ]);
+
+if (isset($data['disableButtons']) && $data['disableButtons']) {
+    $actionClick = 'return false;';
+} else {
+    $actionClick = 'return submitAcymForm(\'savechanges\',\''.$formName.'\', \'acym_checkChangeForm\');';
+}
 ?>
 <div id="acym_fulldiv_<?php echo esc_attr($formName); ?>" class="acym_front_page <?php echo empty($data['suffix']) ? '' : esc_attr($data['suffix']); ?>">
     <?php
@@ -35,7 +41,7 @@ $allowedIntroTags = array_merge(SecurityHelper::ALLOWED_HTML_INTRO, [
 		  method="post"
 		  name="<?php echo esc_attr($formName); ?>"
 		  id="<?php echo esc_attr($formName); ?>"
-		  onsubmit="this.querySelector('input[type=submit]').click(); return false;" novalidate>
+		  onsubmit="<?php echo esc_attr($actionClick); ?>" novalidate>
 		<fieldset class="adminform acy_user_info">
 			<legend>
 				<span>
@@ -86,16 +92,18 @@ $allowedIntroTags = array_merge(SecurityHelper::ALLOWED_HTML_INTRO, [
             <?php
             if ($this->config->get('user_tracking_control', 0)) {
                 $trackingChecked = isset($data['user']->tracking) ? (int)$data['user']->tracking === 1 : !$this->config->get('dont_track_by_default', 0);
-                echo '<div class="onefield fieldacytracking" id="field_tracking_'.esc_attr($formName).'">';
-                echo '<label for="mailingdata_tracking_'.esc_attr($formName).'">';
-                echo '<input type="hidden" name="user[tracking]" value="0"/>';
-                echo '<input id="mailingdata_tracking_'.esc_attr(
-                        $formName
-                    ).'" class="checkbox" type="checkbox" name="user[tracking]" value="1" '.checked($trackingChecked, true, false).'/> '.esc_html(
-                        acym_translation('ACYM_ALLOW_TRACKING')
-                    );
-                echo '</label>';
-                echo '</div>';
+                echo '<div class="onefield fieldacytracking acym_list" id="field_tracking_'.esc_attr($formName).'">
+                        <div class="acystatus">';
+                acym_switch([
+                    'name' => 'user[tracking]',
+                    'value' => $trackingChecked ? 1 : 0,
+                    'attributes' => [
+                        'aria-label' => acym_translation('ACYM_ALLOW_TRACKING'),
+                    ],
+                ]);
+                echo '</div>
+                        <div class="list_name">'.esc_html(acym_translation('ACYM_ALLOW_TRACKING')).'</div>
+                    </div>';
             }
 
             $exportButton = $this->config->get('gdpr_export', 0);
@@ -213,12 +221,6 @@ $allowedIntroTags = array_merge(SecurityHelper::ALLOWED_HTML_INTRO, [
 
         // Form params
         acym_formOptions(true, 'savechanges', '', 'frontusers');
-
-        if (isset($data['disableButtons']) && $data['disableButtons']) {
-            $actionClick = 'return false;';
-        } else {
-            $actionClick = 'return submitAcymForm(\'savechanges\',\''.$formName.'\', \'acym_checkChangeForm\');';
-        }
         ?>
 
 		<input type="hidden" name="hiddenlists" value="<?php echo esc_attr(implode(',', $data['hiddenlists'])); ?>" />

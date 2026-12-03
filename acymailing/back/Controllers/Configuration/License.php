@@ -10,6 +10,13 @@ trait License
     {
         wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
 
+        if (!acym_hasAdminPermissions()) {
+            acym_enqueueMessage(acym_translation('ACYM_ACCESS_DENIED'), 'error');
+            $this->listing();
+
+            return;
+        }
+
         $config = acym_getVar('array', 'config', []);
         $licenseKey = empty($config['license_key']) ? $this->config->get('license_key') : $config['license_key'];
 
@@ -31,6 +38,13 @@ trait License
     public function attachLicense(): void
     {
         wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
+
+        if (!acym_hasAdminPermissions()) {
+            acym_enqueueMessage(acym_translation('ACYM_ACCESS_DENIED'), 'error');
+            $this->listing();
+
+            return;
+        }
 
 
         $config = acym_getVar('array', 'config', []);
@@ -62,6 +76,17 @@ trait License
 
     public function attachLicenseOnUpdateMe(?string $licenseKey = null): array
     {
+        if (is_null($licenseKey)) {
+            wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
+
+            if (!acym_hasAdminPermissions()) {
+                acym_enqueueMessage(acym_translation('ACYM_ACCESS_DENIED'), 'error');
+                $this->listing();
+
+                return ['success' => false];
+            }
+        }
+
 
         //We get the license key saved
         if (is_null($licenseKey)) {

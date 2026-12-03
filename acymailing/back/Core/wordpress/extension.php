@@ -21,6 +21,10 @@ function acym_isMuPlugin(string $extension): bool
 
 function acym_getPluginPath(string $plugin): string
 {
+    if (!acym_fileNameValid($plugin)) {
+        return '';
+    }
+
     $corePath = ACYM_BACK.'dynamics'.DS.$plugin.DS.'plugin.php';
     if (file_exists($corePath)) return $corePath;
 
@@ -33,37 +37,37 @@ function acym_coreAddons(): array
         (object)[
             'title' => acym_translation('ACYM_ARTICLE'),
             'folder_name' => 'post',
-            'version' => '11.1.2',
+            'version' => '11.2.0',
             'active' => '1',
             'category' => 'Content management',
             'level' => 'starter',
             'uptodate' => '1',
             'description' => '- Insert WordPress posts in your emails<br/>- Insert the latest posts of a category in an automatic email',
-            'latest_version' => '11.1.2',
+            'latest_version' => '11.2.0',
             'type' => 'CORE',
         ],
         (object)[
             'title' => acym_translation('ACYM_PAGE'),
             'folder_name' => 'page',
-            'version' => '11.1.2',
+            'version' => '11.2.0',
             'active' => '1',
             'category' => 'Content management',
             'level' => 'starter',
             'uptodate' => '1',
             'description' => '- Insert pages in your emails',
-            'latest_version' => '11.1.2',
+            'latest_version' => '11.2.0',
             'type' => 'CORE',
         ],
         (object)[
             'title' => acym_translation('ACYM_CREATE_USER'),
             'folder_name' => 'createuser',
-            'version' => '11.1.2',
+            'version' => '11.2.0',
             'active' => '1',
             'category' => 'User management',
             'level' => 'starter',
             'uptodate' => '1',
             'description' => '- Automatically creates a site user when an AcyMailing subscriber is created',
-            'latest_version' => '11.1.2',
+            'latest_version' => '11.2.0',
             'type' => 'CORE',
         ],
     ];

@@ -3,7 +3,7 @@ Contributors: acyba
 Tags: automation, Contact list, drag-and-drop, Email marketing, newsletter
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 11.1.2
+Stable tag: 11.2.0
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -129,31 +129,23 @@ We ask that you do not publicly disclose details until we have agreed on a discl
 
 == Changelog ==
 
-= 11.1.2 - November 12, 2026 =
-* [High] Fixed an information disclosure allowing an unauthenticated visitor to read subscriber data, including the subscriber key. Full details will be published in our security advisory once users have had time to update.
-* [High] Depending on the "Allow subscriber data modifications without authentication" option status, an anonymous visitor could unsubscribe any subscriber whose email address they knew, without any proof that the address was theirs. Ownership is now proven on every branch, whatever the subscription modification setting. Full details will be published in our security advisory once users have had time to update.
-* [High] Any logged-in user could subscribe or unsubscribe any other subscriber. A request now acts only on the subscriber it identified, and is protected by a security token. Full details will be published in our security advisory once users have had time to update.
-* [Medium] Redirections after subscription did not enforce domain validation. The redirection now has a domain approval list through the "Allowed hosts" option, and any form with a non-approved domain will redirect to the main website. Full details will be published in our security advisory once users have had time to update.
-* [Medium] The online version of a campaign could be opened without permission, including campaigns unpublished after sending and campaigns sent to a restricted audience. The online version can now only be opened by users that either sent or received the email. Full details will be published in our security advisory once users have had time to update.
-* We reworked the subscription handling without connection feature to improve its security and reliability. It is now fully disabled by default, and an email is now sent to confirm modifications.
+= 11.2.0 - December 2, 2026 =
+* [High] An unauthenticated data disclosure through the dynamic text system has been fixed. [Security advisory](https://www.acymailing.com/security/cve-2026-129054-unauthenticated-data-disclosure-through-dynamic-tags-injected-in-a-subscriber-name/)
+* [Medium] A stored cross-site scripting through the open tracking of a campaign has been fixed. [Security advisory](https://www.acymailing.com/security/cve-2026-128098-stored-cross-site-scripting-through-the-open-tracking-of-a-campaign-in-acymailing/)
+* [Medium] A subscriber record could be assigned to a new site account registered with their email address, it has been fixed. [Security advisory](https://www.acymailing.com/security/cve-2026-136335-subscriber-takeover-through-site-account-creation-under-specific-circumstances/)
 
-* The "Modify my profile" dynamic text now opens a dedicated page, with its own logo, image, colour and title to set in the configuration, where subscribers can edit their information and manage all their subscriptions before being redirected back to your website. On WordPress it previously opened the online version of the campaign.
-* The statistics page and the dashboard load much faster on websites with a large amount of statistics: the global statistics are now kept in cache for one hour and new database indexes speed up the charts and the automatic deletion of old statistics and user history.
+* [sending service] When switching to another license, your sending domains are now automatically moved to this new license.
+* We improved the coherence of the design of the user profile page.
+* A notification message has been added when queueing an email without an unsubscribe link when using our sending service.
+* The automatic tasks now keep your Gmail and Outlook authentication alive for the sending and the bounce handling, even on websites using them rarely, and warn you in the automatic tasks report if it could not be renewed.
+* Statistics are now shown as total numbers instead of percentages when the anonymous tracking option is enabled.
+* The Gmail and Outlook authentications do not display an error after succeeding anymore, are protected against forged requests and pre-select the configured account. The misleading "port 465 is closed" warning is not displayed for Outlook anymore.
+* The "Unsubscriptions" tab of a list opens again on websites with a large history: the unsubscribe reasons have now better performance.
+* Search engines no longer index internal AcyMailing URLs: the AJAX URL printed in pages showing an AcyMailing menu item (profile, lists, archive...) now redirects to the homepage when opened directly.
 
-* The "Handle the messages now" link displayed after running the bounce handling is clickable again.
-* We fixed the delete action from the detailed queue.
-* The bounce handling can connect again to IMAP servers that do not support the XOAUTH2 authentication, like Dovecot based mailboxes.
-* Importing an email address that already exists no longer creates a duplicated subscriber on websites where the unique index is missing from the subscribers table.
-* The user import is now stopped with an error message when the unique index on the email column is missing from the subscribers table, instead of creating duplicated subscribers.
-* The "Check database integrity" button now restores the missing unique index on the email column of the subscribers table.
-* The "Subscribe" button on the subscribers listing displays again the number of selected subscribers.
-* Dynamic tags like {date:X} and the add-ons content are translated again in the website default language. They could be displayed in English when the multilingual emails were turned off after being configured, and on Joomla the administrator language was still used instead of the website one.
-* The content located between two occurrences of the same dynamic text is no longer removed from the campaign summary and the sent emails.
-* An automatic campaign using the "Every X hours/days/weeks/months" trigger is no longer generated twice when its next execution date is moved to an earlier time: it was also sent at the time initially planned. The automations using that trigger are fixed as well.
-* Fixed sending time when scheduled campaign are triggered during daylight saving time/standard time change (DST).
-* POST requests sent to external services now include their content type, which could prevent the Google/Outlook authentication from completing.
-* The subscription form inserted with a shortcode is no longer broken by the themes and page builders reformatting the content of the page, which could add empty paragraphs and display the fields side by side.
-* Fixed compatibility with latest Gravity Forms version.
-* [add-ons] The Contact Form 7 integration now subscribes the user only once Contact Form 7 accepted the submission, so that submissions rejected as spam (reCAPTCHA, Akismet...) don't create subscribers anymore.
+* The detailed statistics of a campaign are displayed again when a subscriber was deleted by the "Action after the maximum number of tries" bounce option. The failed sending was recorded after the subscriber deletion, which left statistics attached to a subscriber that no longer existed.
+* The social media icons imported in the editor are displayed again in the received emails on Windows servers. Their address contained backslashes, the existing emails and templates are fixed automatically during the update.
+* The do not remind me link has been fixed in the header notifications.
+* The manual send process is no longer allowed when the "Automatic only" option is selected in the configuration.
 
 [See the whole changelog here.](https://www.acymailing.com/changelog)

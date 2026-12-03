@@ -19,7 +19,7 @@ defined('ABSPATH') || die('Restricted Access');
                 'hoveredText' => '<img acym-data-lang="'.esc_attr($language->code).'" 
                 						src="'.esc_url(acym_getFlagByCode($language->code)).'" 
                 						alt="'.esc_attr($language->code).' flag">',
-                'textShownInTooltip' => $language->name,
+                'textShownInTooltip' => esc_html($language->name),
             ]
         );
         echo '</div>';
@@ -29,8 +29,8 @@ defined('ABSPATH') || die('Restricted Access');
         }
 
         acym_mailContentInput(acym_absoluteURL($data['multilingual_mails'][$language->code]->body), 'acym__summary-body-'.$language->code);
-        echo '<input type="hidden" id="acym__summary-subject-'.esc_attr($language->code).'" value="'.esc_attr($data['multilingual_mails'][$language->code]->subject).'">';
-        echo '<input type="hidden" id="acym__summary-preview-'.esc_attr($language->code).'" value="'.esc_attr($data['multilingual_mails'][$language->code]->preheader).'">';
+        echo '<input type="hidden" id="acym__summary-subject-'.esc_attr($language->code).'" value="'.esc_attr((string)$data['multilingual_mails'][$language->code]->subject).'">';
+        echo '<input type="hidden" id="acym__summary-preview-'.esc_attr($language->code).'" value="'.esc_attr((string)$data['multilingual_mails'][$language->code]->preheader).'">';
     }
     ?>
 </div>

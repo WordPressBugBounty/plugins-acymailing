@@ -89,7 +89,7 @@ defined('ABSPATH') || die('Restricted Access');
                                             if ($i == 6) {
                                                 acym_tooltip(
                                                     [
-                                                        'hoveredText' => '<i data-campaign="'.$row->id.'" class="acym_subscription acymicon-add"></i>',
+                                                        'hoveredText' => '<i data-campaign="'.intval($row->id).'" class="acym_subscription acymicon-add"></i>',
                                                         'textShownInTooltip' => acym_translation('ACYM_SHOW_ALL_LISTS'),
                                                     ]
                                                 );
@@ -98,7 +98,7 @@ defined('ABSPATH') || die('Restricted Access');
                                             acym_tooltip(
                                                 [
                                                     'hoveredText' => '<i class="'.esc_attr($class).'" style="color:'.esc_attr($oneList->color ?? '#0079d3').'"></i>',
-                                                    'textShownInTooltip' => $oneList->name,
+                                                    'textShownInTooltip' => esc_html($oneList->name),
                                                 ]
                                             );
                                             $i++;
@@ -201,7 +201,7 @@ defined('ABSPATH') || die('Restricted Access');
                                     // Delete button
                                     acym_tooltip(
                                         [
-                                            'hoveredText' => '<i class="acymicon-times-circle acym__queue__cancel__button" mailid="'.$row->id.'"></i>',
+                                            'hoveredText' => '<i class="acymicon-times-circle acym__queue__cancel__button" mailid="'.intval($row->id).'"></i>',
                                             'textShownInTooltip' => acym_translation($cancelText),
                                         ]
                                     );

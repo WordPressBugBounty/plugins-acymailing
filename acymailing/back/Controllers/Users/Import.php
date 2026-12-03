@@ -134,6 +134,7 @@ trait Import
 
     public function downloadImport(): void
     {
+        wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
         $filename = acym_getVar('cmd', 'filename');
         if (!file_exists(ACYM_MEDIA.'import'.DS.$filename.'.csv')) {
             return;

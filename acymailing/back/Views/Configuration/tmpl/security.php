@@ -3,7 +3,7 @@
 defined('ABSPATH') || die('Restricted Access');
 ?>
 <div class="acym__content acym_area padding-vertical-1 padding-horizontal-2 margin-bottom-2">
-    <?php if (acym_level(ACYM_ESSENTIAL)) { ?>
+    <?php if (acym_level(ACYM_ESSENTIAL) && $data['adminPermissions']) { ?>
 		<div class="margin-bottom-2 acym__configuration__rest_api cell grid-x">
 			<div class="acym__title acym__title__secondary grid-x">
                 <?php echo esc_html(acym_translation('ACYM_REST_API')); ?>
@@ -461,9 +461,11 @@ defined('ABSPATH') || die('Restricted Access');
 				</div>
                 <?php // __END__enterprise_
             }
-        } ?>
+        }
+        if ($data['adminPermissions'] || 'joomla' === ACYM_CMS) { ?>
 		<div class="margin-bottom-2">
 			<div class="acym__title acym__title__secondary"><?php echo esc_html(acym_translation('ACYM_FILES')); ?></div>
+            <?php if ($data['adminPermissions']) { ?>
 			<div class="grid-x grid-margin-y margin-y">
 
 				<label class="cell large-3" for="allowed_files">
@@ -483,8 +485,9 @@ defined('ABSPATH') || die('Restricted Access');
 				</label>
 				<input class="cell large-9" id="uploadfolder" type="text" name="config[uploadfolder]" value="<?php echo esc_attr($this->config->get('uploadfolder')); ?>" />
 			</div>
+            <?php } ?>
             <?php
-            ?>
+            if ($data['adminPermissions']) { ?>
 			<div class="cell grid-x grid-margin-y margin-y acym_vcenter">
 				<label class="cell large-3" for="php_overrides">
                     <?php echo esc_html(acym_translation('ACYM_ALLOW_PHP_OVERRIDES'));
@@ -499,7 +502,10 @@ defined('ABSPATH') || die('Restricted Access');
                     ?>
 				</div>
 			</div>
+            <?php } ?>
 		</div>
+        <?php } ?>
+        <?php if ($data['adminPermissions']) { ?>
 		<div class="acym__configuration__check-database margin-bottom-2">
 			<div class="acym__title acym__title__secondary"><?php echo esc_html(acym_translation('ACYM_REDIRECTIONS')); ?></div>
 			<div class="grid-x grid-margin-x margin-y">
@@ -551,17 +557,40 @@ defined('ABSPATH') || die('Restricted Access');
                         ?>
 					</div>
 				</div>
-				<div class="cell grid-x acym_vcenter" id="autologin_urls_duration">
-					<label class="cell large-3">
-                        <?php echo esc_html(acym_translation('ACYM_AUTOLOGIN_TOKEN_DURATION'));
-                        acym_info(['textShownInTooltip' => 'ACYM_AUTOLOGIN_TOKEN_DURATION_DESC']); ?>
-					</label>
-					<div class="cell large-9">
-						<input type="number"
-						       name="config[autologin_token_duration]"
-						       value="<?php echo intval($this->config->get('autologin_token_duration', 48)); ?>"
-						       min="1"
-						       class="intext_input" />
+				<div class="cell grid-x margin-y" id="autologin_urls_duration">
+					<div class="cell grid-x acym_vcenter">
+						<label class="cell large-3">
+                            <?php echo esc_html(acym_translation('ACYM_AUTOLOGIN_TOKEN_DURATION'));
+                            acym_info(['textShownInTooltip' => 'ACYM_AUTOLOGIN_TOKEN_DURATION_DESC']); ?>
+						</label>
+						<div class="cell large-9">
+							<input type="number"
+							       name="config[autologin_token_duration]"
+							       value="<?php echo intval($this->config->get('autologin_token_duration', 48)); ?>"
+							       min="1"
+							       class="intext_input" />
+						</div>
+					</div>
+					<div class="cell grid-x acym_vcenter">
+						<label class="cell large-3">
+                            <?php echo esc_html(acym_translation('ACYM_AUTOLOGIN_ALLOWED_GROUPS'));
+                            acym_info(['textShownInTooltip' => 'ACYM_AUTOLOGIN_ALLOWED_GROUPS_DESC']); ?>
+						</label>
+						<div class="cell large-9">
+                            <?php
+                            $autologinGroups = acym_getGroups();
+                            unset($autologinGroups[ACYM_ADMIN_GROUP]);
+                            acym_selectMultiple(
+                                $autologinGroups,
+                                'config[autologin_groups]',
+                                acym_getAutologinAllowedGroups(),
+                                ['class' => 'acym__select'],
+                                'value',
+                                'text',
+                                true
+                            );
+                            ?>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -629,6 +658,8 @@ defined('ABSPATH') || die('Restricted Access');
 				</div>
 			</div>
 		</div>
+
+        <?php } ?>
 
 		<div class="acym__configuration__check-database margin-bottom-2">
 			<div class="acym__title acym__title__secondary"><?php echo esc_html(acym_translation('ACYM_CONFIGURATION_DB_MAINTENANCE')); ?></div>

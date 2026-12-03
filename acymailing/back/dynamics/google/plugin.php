@@ -132,6 +132,7 @@ class plgAcymGoogle extends AcymPlugin
             $clientId = $this->config->get('google_client_id');
             $clientSecret = $this->config->get('google_client_secret');
             $redirectUrl = trim($this->config->get('google_redirect_url', acym_baseURI()));
+            $username = trim($this->config->get('google_username', $this->config->get('from_email')));
         } else {
             if ($this->config->get('bounce_server') !== 'imap.gmail.com') {
                 return;
@@ -140,6 +141,7 @@ class plgAcymGoogle extends AcymPlugin
             $clientId = $this->config->get('bounce_client_id');
             $clientSecret = $this->config->get('bounce_client_secret');
             $redirectUrl = acym_baseURI();
+            $username = trim($this->config->get('bounce_username'));
         }
 
         if (empty($clientId) || empty($clientSecret) || empty($redirectUrl)) {
@@ -153,7 +155,11 @@ class plgAcymGoogle extends AcymPlugin
         $consentUrl .= '&response_type=code';
         $consentUrl .= '&redirect_uri='.urlencode($redirectUrl);
         $consentUrl .= '&scope='.urlencode('https://mail.google.com/');
-        $consentUrl .= '&state=acymailing'.($isSmtp ? 'smtp' : 'bounce');
+        $consentUrl .= '&state='.urlencode(acym_getOauthState($isSmtp));
+
+        if (!empty($username)) {
+            $consentUrl .= '&login_hint='.urlencode($username);
+        }
     }
 
     /**
@@ -199,10 +205,9 @@ class plgAcymGoogle extends AcymPlugin
             ]
         );
 
-        acym_logError('Response from OAuth call: '.json_encode($response), self::SENDING_METHOD_ID);
-
         if (!empty($response['error']) || empty($response['access_token']) || empty($response['refresh_token'])) {
             $error = $response['error'] ?? 'HTTP '.($response['status_code'] ?? 0);
+            acym_logError('OAuth authorization code exchange failed: '.$error.' '.($response['error_description'] ?? ''), self::SENDING_METHOD_ID);
             acym_enqueueMessage(acym_translationSprintf('ACYM_SMTP_OAUTH_ERROR', $error), 'error', false);
 
             return;
@@ -248,6 +253,10 @@ class plgAcymGoogle extends AcymPlugin
 
     public function onAcymOauthRevoke(): void
     {
+        if (!acym_hasAdminPermissions()) {
+            return;
+        }
+
         if ($this->config->get('mailer_method') !== self::SENDING_METHOD_ID) {
             return;
         }

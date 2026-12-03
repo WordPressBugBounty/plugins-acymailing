@@ -446,7 +446,7 @@ class AcymPlugin extends AcymObject
             echo '<div 
                     class="'.esc_attr($class).'" 
                     data-id="'.esc_attr($row->{$options['id']}).'" 
-                    onclick="applyContent'.esc_attr($this->name).'(\''.esc_attr($row->{$options['id']}).'\', this);">';
+                    onclick="applyContent'.esc_attr($this->name).'('.esc_attr(json_encode((string)$row->{$options['id']})).', this);">';
 
             foreach ($options['header'] as $column => $oneColumn) {
                 $value = $row->$column;

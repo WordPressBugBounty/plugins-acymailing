@@ -14,7 +14,7 @@ defined('ABSPATH') || die('Restricted Access');
                                 acym_completeLink(
                                     acym_getVar('cmd', 'ctrl').'&task=edit&step=editEmail&from=-1&type_editor=acyEditor&campaignId='.esc_attr(
                                         $data['campaignID']
-                                    ).'&campaign_type='.$campaignType
+                                    ).'&campaign_type='.$campaignType.'&'.acym_getFormToken()
                                 )
                             ); ?>"
 							class="button expanded"
@@ -34,7 +34,7 @@ defined('ABSPATH') || die('Restricted Access');
                                 acym_completeLink(
                                     acym_getVar('cmd', 'ctrl').'&task=edit&step=editEmail&from=-1&type_editor=acyEditor&campaignId='.intval(
                                         $data['campaignID']
-                                    ).'&campaign_type='.$campaignType
+                                    ).'&campaign_type='.$campaignType.'&'.acym_getFormToken()
                                 )
                             ); ?>"
 							class="button"
@@ -57,7 +57,7 @@ defined('ABSPATH') || die('Restricted Access');
                                        acym_completeLink(
                                            acym_getVar('cmd', 'ctrl').'&task=edit&step=editEmail&from='.$oneTemplate->id.'&campaignId='.intval(
                                                $data['campaignID']
-                                           ).'&campaign_type='.$campaignType
+                                           ).'&campaign_type='.$campaignType.'&'.acym_getFormToken()
                                        )
                                    ); ?>" />
 							<div class="cell acym__templates__pic text-center">

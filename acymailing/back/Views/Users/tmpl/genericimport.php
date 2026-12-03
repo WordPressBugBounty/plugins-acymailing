@@ -36,7 +36,7 @@ defined('ABSPATH') || die('Restricted Access');
                         ?>
 					</div>
 				</div>
-                <?php if ($this->config->get('require_confirmation')) { ?>
+                <?php if ($this->config->get('require_confirmation') && acym_isAdmin()) { ?>
 					<div class="cell large-6 grid-x">
                         <?php
                         acym_switch([

@@ -3,7 +3,7 @@
         'name' => 'acyba/acymailing',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => 'a56ef2806cf8e2941f36ce257522b17badcd9afe',
+        'reference' => 'd951dfecbca07757e39eb5aa256f5961503f65a2',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'acyba/acymailing' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => 'a56ef2806cf8e2941f36ce257522b17badcd9afe',
+            'reference' => 'd951dfecbca07757e39eb5aa256f5961503f65a2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

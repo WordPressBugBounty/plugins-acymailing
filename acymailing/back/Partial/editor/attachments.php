@@ -21,7 +21,7 @@ if (!empty($data['mailInformation'])) {
                     'hoveredText' => '<span class="cell acym__campaigns__attachments__already">'.esc_html(
                             $onlyFilename.' ('.(round($oneAttach['size'] / 1000, 1)).' Ko)'
                         ).'</span>',
-                    'textShownInTooltip' => $oneAttach['filename'],
+                    'textShownInTooltip' => esc_html($oneAttach['filename']),
                     'classContainer' => 'medium-11 cell',
                 ]
             );

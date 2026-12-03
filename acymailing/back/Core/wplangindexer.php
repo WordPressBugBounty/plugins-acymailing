@@ -2,6 +2,17 @@
 defined('ABSPATH') || die('Restricted Access');
 
 
+__('These emails are waiting to be sent but our sending service will refuse them until you add an unsubscribe link: %s', 'acymailing');
+__('The domain %1$s can\'t be moved to your new license, it is still used by these websites on your previous license: %2$s', 'acymailing');
+__('File name (CSV saved in the AcyMailing logs folder, %Y %m %d %H %i %s are replaced by the date)', 'acymailing');
+__('Could not get an OAuth access token, please authenticate your account again in the AcyMailing configuration.', 'acymailing');
+__('You authenticated with the account %s while your configuration uses %s. Please authenticate again with the same account, otherwise your mail server will refuse the connection.', 'acymailing');
+__('Your %s authentication could not be renewed automatically. Please authenticate again in the AcyMailing configuration, otherwise it will stop working.', 'acymailing');
+__('Your profile has been updated', 'acymailing');
+__('%s already existing subscribers were ignored because they are not in your lists', 'acymailing');
+__('Groups allowed to log in automatically', 'acymailing');
+__('Only users whose groups are all in this list can be logged in automatically. Administrators are always excluded.', 'acymailing');
+__('The connection settings have changed, please enter the password again.', 'acymailing');
 __('This is an enquiry email via {URL} from:\n{NAME} {EMAIL}\n\n{BODY}', 'acymailing');
 __('The subject entered by the visitor in the contact form', 'acymailing');
 __('The name entered by the visitor in the contact form', 'acymailing');
@@ -32,8 +43,6 @@ __('%1$s clicks registered out of %2$s users', 'acymailing');
 __('Mail opened %1$s times out of %2$s sent', 'acymailing');
 __('Percentage of recipients who opened or clicked, compared to your overall average. The arrow shows whether this campaign is above or below that average.', 'acymailing');
 __('In anonymous mode, opens and clicks are counted globally, not per subscriber. This shows the average number of opens or clicks per email sent (e.g. 3.25×), compared to your overall average.', 'acymailing');
-__('Opens', 'acymailing');
-__('Clicks', 'acymailing');
 __('Do not track new subscribers by default', 'acymailing');
 __('When enabled, new subscribers are created with tracking disabled (no open/click pixel) unless they explicitly consent. Existing subscribers are not affected.', 'acymailing');
 __('Allow subscribers to manage their tracking from their profile page', 'acymailing');

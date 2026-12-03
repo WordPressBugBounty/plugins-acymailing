@@ -54,8 +54,8 @@ trait Walkthrough
     {
         wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
 
-        if (!acym_isAllowed('configuration')) {
-            return;
+        if (!acym_isAllowed('configuration') || !acym_hasAdminPermissions()) {
+            acym_sendAjaxResponse(acym_translation('ACYM_ACCESS_DENIED'), [], false);
         }
 
         $licenseKey = acym_getVar('string', 'licenseKey', '');

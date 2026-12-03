@@ -8,9 +8,9 @@ foreach (acym_getMultilingualLanguages() as $key => $languages) {
 }
 ?>
 <div class="cell">
-	<multi-language :languageforselect2="'<?php echo esc_attr(json_encode($multilingualLanguages)); ?>'"
-	                :currentlangue="'<?php echo esc_attr($currentLanguageTag); ?>'"
-	                :place="'<?php echo esc_attr(acym_translation('ACYM_SUBSCRIBE')); ?>'"
+	<multi-language :languageforselect2="<?php echo esc_attr(json_encode(json_encode($multilingualLanguages))); ?>"
+	                :currentlangue="<?php echo esc_attr(json_encode($currentLanguageTag)); ?>"
+	                :place="<?php echo esc_attr(json_encode(acym_translation('ACYM_SUBSCRIBE'))); ?>"
 	                :value="<?php echo esc_attr(json_encode($value)); ?>"
 	                v-model="<?php echo esc_attr($vModel); ?>">
 </div>

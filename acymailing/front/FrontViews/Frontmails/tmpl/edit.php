@@ -71,7 +71,7 @@ defined('ABSPATH') || die('Restricted Access');
 								       name="mail[preheader]"
 								       type="text"
 								       maxlength="255"
-								       value="<?php echo esc_attr($data['mail']->preheader); ?>">
+								       value="<?php echo esc_attr($data['mail']->preheader ?? ''); ?>">
 							</div>
                         <?php } ?>
 						<div class="cell grid-x medium-6" id="acym__mail__edit__html__stylesheet__container">

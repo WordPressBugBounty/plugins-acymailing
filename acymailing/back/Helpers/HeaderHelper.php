@@ -180,7 +180,7 @@ class HeaderHelper extends AcymObject
 
         echo '<div class="cell grid-x align-center acym_vcenter medium-shrink acym__header__notification '.esc_attr($notificationLevel).' button_header cursor-pointer"';
         if ($tooltip) {
-            echo ' data-acym-tooltip="'.esc_attr($message).'" data-acym-tooltip-position="left"';
+            echo ' data-acym-tooltip="'.esc_attr(str_replace('&', '&amp;', wp_kses($message, SecurityHelper::ALLOWED_HTML_NOTIFICATION))).'" data-acym-tooltip-position="left"';
         }
         echo '>';
         echo '<i class="'.esc_attr($iconToDisplay).'"></i>';
@@ -226,7 +226,7 @@ class HeaderHelper extends AcymObject
             echo '<div class="cell grid-x small-8">';
             echo '<p class="cell acym__header__notification__message"';
             if ($fullMessageHover !== $notif['message']) {
-                echo ' data-acym-full="'.esc_attr($fullMessageHover).'"';
+                echo ' data-acym-full="'.esc_attr(str_replace('&', '&amp;', wp_kses($fullMessageHover, SecurityHelper::ALLOWED_HTML_NOTIFICATION))).'"';
             }
             echo '>';
             echo wp_kses($notif['message'], SecurityHelper::ALLOWED_HTML_NOTIFICATION);
@@ -362,6 +362,12 @@ class HeaderHelper extends AcymObject
                 'a' => [
                     'href' => true,
                     'target' => true,
+                    'class' => true,
+                    'title' => true,
+                ],
+                'p' => [
+                    'class' => true,
+                    'title' => true,
                 ],
             ]
         );
