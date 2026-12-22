@@ -27,7 +27,7 @@ class Beaver
             [
                 'jquery',
             ],
-            '11.2.0',
+            '11.3.0',
             [
                 'in_footer' => false,
             ]
@@ -39,7 +39,7 @@ class Beaver
                 'jquery',
                 'select2lib',
             ],
-            '11.2.0',
+            '11.3.0',
             [
                 'in_footer' => true,
             ]

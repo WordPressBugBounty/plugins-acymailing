@@ -738,7 +738,7 @@ class FieldClass extends AcymClass
                 echo ' maxlength="'.esc_attr($data['maxCharacters']).'"';
             }
             echo ' rows="'.intval($field->option->rows).'" cols="'.intval($field->option->columns).'">';
-            echo esc_html(is_scalar($defaultValue) ? $defaultValue : '');
+            echo esc_html(acym_escapeShortcodes(is_scalar($defaultValue) ? (string)$defaultValue : ''));
             echo '</textarea>';
         } elseif ($field->type === 'radio') {
             if ($displayFront) {
@@ -920,7 +920,9 @@ class FieldClass extends AcymClass
         }
 
         if ($fieldType === 'file') {
-            return is_array($defaultValue) ? $defaultValue[0] : $defaultValue;
+            $fileValue = is_array($defaultValue) ? ($defaultValue[0] ?? '') : $defaultValue;
+
+            return is_scalar($fileValue) ? (string)$fileValue : '';
         }
 
         if (in_array($fieldType, ['single_dropdown', 'textarea'])) {

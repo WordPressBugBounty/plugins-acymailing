@@ -105,7 +105,7 @@ trait License
         }
 
         $data = [
-            'domain' => ACYM_LIVE,
+            'domain' => UpdatemeHelper::getLicenseDomain(),
             'cms' => ACYM_CMS,
             'version' => $this->config->get('version'),
         ];
@@ -145,7 +145,7 @@ trait License
         $this->deactivateCron(false, $licenseKey);
 
         $data = [
-            'domain' => ACYM_LIVE,
+            'domain' => UpdatemeHelper::getLicenseDomain(),
         ];
 
         //Call updateme to unlink the license from this website
@@ -170,6 +170,7 @@ trait License
         //If everything went ok we save config with an active_cron to true
         if (!empty($result) && !empty($this->displayMessage($result['message']))) {
             $this->config->saveConfig(['active_cron' => 1]);
+            acym_syncAutomatedTasksCron(acym_isLicenseValidWeekly());
         }
 
         $this->listing();
@@ -188,6 +189,7 @@ trait License
         //If everything went ok we save config with an active_cron to false
         if (!empty($result) && !empty($this->displayMessage($result['message']))) {
             $this->config->saveConfig(['active_cron' => 0]);
+            acym_syncAutomatedTasksCron(false);
         }
 
         if ($listing) {
@@ -211,7 +213,7 @@ trait License
         }
 
         $data = [
-            'domain' => ACYM_LIVE,
+            'domain' => UpdatemeHelper::getLicenseDomain(),
             'cms' => ACYM_CMS,
             'version' => $this->config->get('version'),
             'level' => $this->config->get('level'),

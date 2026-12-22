@@ -27,7 +27,7 @@ defined('ABSPATH') || die('Restricted Access');
         echo ' aria-required="true"';
     }
     if (isset($data['value'])) {
-        echo ' value="'.esc_attr($data['value']).'"';
+        echo ' value="'.esc_attr(acym_escapeShortcodes((string)$data['value'])).'"';
     }
     if (isset($data['authorizedContent'])) {
         echo ' data-authorized-content="'.esc_attr($data['authorizedContent']).'"';

@@ -69,7 +69,6 @@ defined('ABSPATH') || die('Restricted Access');
 		<div class="cell grid-x acym__content">
 			<div class="cell grid-x align-center margin-top-2" id="acym__followup__email__emails">
                 <?php if (empty($data['followup']->mails)) { ?>
-					<input type="hidden" name="linkNewEmail" value="<?php echo esc_attr($data['linkNewEmail']); ?>">
 					<button class="cell shrink button acy_button_submit" data-task="createNewFollowupMail" data-ctrl="campaigns">
 						<i class="acymicon-add"></i><?php echo esc_html(acym_translation('ACYM_CREATE_YOUR_FIRST_FOLLOW_UP_EMAIL')); ?></button>
                 <?php } else { ?>
@@ -109,7 +108,6 @@ defined('ABSPATH') || die('Restricted Access');
                         <?php } ?>
 					</div>
 					<div class="cell grid-x align-center margin-top-1 acym__followup__email__listing__add-button">
-						<input type="hidden" name="linkNewEmail" value="<?php echo esc_attr($data['linkNewEmail']); ?>">
 						<button class="cell shrink button acy_button_submit" data-task="createNewFollowupMail" data-ctrl="campaigns">
 							<i class="acymicon-add"></i><?php echo esc_html(acym_translation('ACYM_ADD_AN_EMAIL')); ?></button>
 					</div>

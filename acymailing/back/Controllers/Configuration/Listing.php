@@ -33,6 +33,7 @@ trait Listing
         $this->prepareDataTab($data);
         $this->prepareSecurity($data);
         $this->checkConfigMail();
+        $this->checkTrustedSiteUrl();
         $this->prepareToolbar($data);
         $this->prepareHoursMinutes($data);
         $this->resetQueueProcess();
@@ -43,6 +44,28 @@ trait Listing
         $this->loadSurveyAnswers($data);
 
         parent::display($data);
+    }
+
+    private function checkTrustedSiteUrl(): void
+    {
+        if (ACYM_CMS !== 'joomla' || !acym_hasAdminPermissions()) {
+            return;
+        }
+
+        if (!empty(trim((string)acym_getCMSConfig('live_site', ''))) || !empty($this->config->get('site_root_url', ''))) {
+            acym_removeDashboardNotification('site_root_url');
+
+            return;
+        }
+
+        $remindme = json_decode($this->config->get('remindme', '[]'), true);
+        if (in_array('site_root_url', $remindme)) {
+            return;
+        }
+
+        $text = esc_html(acym_translation('ACYM_TRUSTED_SITE_URL_MISSING'));
+        $text .= '<p class="acym__do__not__remindme" title="site_root_url">'.esc_html(acym_translation('ACYM_DO_NOT_REMIND_ME')).'</p>';
+        acym_enqueueMessage($text, 'warning', true, [['name' => 'site_root_url', 'removable' => 1]]);
     }
 
     private function checkConfigMail(): void
@@ -277,6 +300,24 @@ trait Listing
         $formData['bounce_email'] = acym_strtolower($formData['bounce_email']);
     }
 
+    private function handleSendmailPath(array &$formData): void
+    {
+        if (empty($formData['sendmail_path'])) {
+            return;
+        }
+
+        if (is_string($formData['sendmail_path'])) {
+            $formData['sendmail_path'] = trim($formData['sendmail_path']);
+        }
+
+        if (!is_string($formData['sendmail_path']) || !acym_isValidSendmailPath($formData['sendmail_path'])) {
+            unset($formData['sendmail_path']);
+            if (($formData['mailer_method'] ?? '') === 'sendmail') {
+                acym_enqueueMessage(acym_translation('ACYM_INVALID_SENDMAIL_PATH'), 'error');
+            }
+        }
+    }
+
     public function store(): void
     {
         wp_verify_nonce(acym_getVar('cmd', '_wpnonce'), 'acymnonce') || die('Invalid Token');
@@ -288,7 +329,6 @@ trait Listing
 
         $this->handleReplyTo($formData);
         $this->handleWordWrap($formData);
-        $this->handleQueueSettings($formData);
         $this->handleAcl($formData);
         $this->handleSelect2Fields($formData);
         $this->handleDemoSite($formData);
@@ -299,6 +339,8 @@ trait Listing
         $this->handleEmails($formData);
         $this->handleUnsubSurvey($formData);
         $this->handleConnectionPasswords($formData);
+        $this->handleSendmailPath($formData);
+        $this->handleTrustedSiteUrl($formData);
 
         acym_trigger('onBeforeSaveConfigFields', [&$formData]);
         $this->removeAdminOnlySettings($formData);
@@ -317,6 +359,31 @@ trait Listing
         $this->handleMultilingual($formData);
 
         $this->config->load();
+
+        acym_syncAutomatedTasksCron(acym_isLicenseValidWeekly());
+    }
+
+    private function handleTrustedSiteUrl(array &$formData): void
+    {
+        if (!isset($formData['site_root_url'])) {
+            return;
+        }
+
+        $siteUrl = is_string($formData['site_root_url']) ? trim($formData['site_root_url']) : null;
+        if ($siteUrl === '') {
+            return;
+        }
+
+        $parsedUrl = $siteUrl === null ? false : acym_parseUrl($siteUrl);
+        if (!is_array($parsedUrl) || empty($parsedUrl['host']) || !in_array(strtolower($parsedUrl['scheme'] ?? ''), ['http', 'https'], true)) {
+            unset($formData['site_root_url']);
+            acym_enqueueMessage(acym_translation('ACYM_INVALID_SITE_URL'), 'error');
+
+            return;
+        }
+
+        $formData['site_root_url'] = strtolower($parsedUrl['scheme']).'://'.strtolower($parsedUrl['host']).(empty($parsedUrl['port']) ? '' : ':'.$parsedUrl['port']);
+        $formData['site_root_url'] .= rtrim($parsedUrl['path'] ?? '', '/').'/';
     }
 
     private function removeAdminOnlySettings(array &$formData): void
@@ -343,6 +410,7 @@ trait Listing
             'autologin_groups',
             'autologin_token_duration',
             'allowed_hosts',
+            'site_root_url',
             'different_admin_url_toggle',
             'different_admin_url_value',
             'mailer_method',
@@ -352,6 +420,7 @@ trait Listing
             'acl_',
             'acymailer_',
             'amazon_',
+            'bounce_',
             'brevo_',
             'elasticemail_',
             'google_',
@@ -423,48 +492,6 @@ trait Listing
 
         if ($formData['mailer_wordwrap'] > 998) {
             $formData['mailer_wordwrap'] = 998;
-        }
-    }
-
-    private function handleQueueSettings(array &$formData): void
-    {
-        $currentTaskId = (int)$this->config->get('scheduled_task_id');
-        $frequency = (int)$formData['cron_frequency'];
-
-        //TODO maybe also handle 15min cron like this
-        if (
-            !acym_level(ACYM_ESSENTIAL)
-            || $formData['queue_type'] === 'manual'
-            || empty($frequency)
-            || $frequency === 900
-            || !acym_isLicenseValidWeekly()
-        ) {
-            acym_deleteScheduledTask(
-                [
-                    'taskId' => $currentTaskId,
-                    'type' => 'plg_task_requests_task_get',
-                    'name' => self::CRON_TASK_NAME,
-                ]
-            );
-            $formData['scheduled_task_id'] = 0;
-
-            return;
-        }
-
-        $taskId = acym_scheduleTask(
-            [
-                'title' => 'AcyMailing – Automated tasks',
-                'type' => 'plg_task_requests_task_get',
-                'frequencyInMinutes' => $frequency / 60,
-                'name' => self::CRON_TASK_NAME,
-                'taskFrequency' => 'every_minute',
-                'taskId' => $currentTaskId,
-                'config' => $formData,
-            ]
-        );
-
-        if (!empty($taskId) && ACYM_CMS === 'joomla') {
-            $formData['scheduled_task_id'] = $taskId;
         }
     }
 

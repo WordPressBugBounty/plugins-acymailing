@@ -2,6 +2,15 @@
 defined('ABSPATH') || die('Restricted Access');
 
 
+__('The mail server settings are not valid: the server address cannot contain spaces or braces, and the connection and security methods must be chosen from the list.', 'acymailing');
+__('Only an administrator can use a mail server located on a private or local network.', 'acymailing');
+__('Public address of the website, for example https://www.example.com/. Joomla builds links from the address received in each request: when this field is set, AcyMailing uses it instead of any other address in emails and public pages. Not needed if $live_site is set in configuration.php.', 'acymailing');
+__('Set the site URL in the Security tab of the configuration to secure the links in your emails.', 'acymailing');
+__('The site URL must be a full http or https address. It has not been saved.', 'acymailing');
+__('Internal Scheduled Task', 'acymailing');
+__('Use your website\'s scheduled task', 'acymailing');
+__('With this sending frequency, AcyMailing creates a scheduled task on your website to trigger the cron. Disable this option if you trigger the cron URL from your own server: the website\'s task will be removed and won\'t be recreated when saving the configuration.', 'acymailing');
+__('The SendMail path must be the absolute path of a SendMail binary (sendmail, exim, ssmtp, msmtp), without spaces or options. It has not been saved.', 'acymailing');
 __('These emails are waiting to be sent but our sending service will refuse them until you add an unsubscribe link: %s', 'acymailing');
 __('The domain %1$s can\'t be moved to your new license, it is still used by these websites on your previous license: %2$s', 'acymailing');
 __('File name (CSV saved in the AcyMailing logs folder, %Y %m %d %H %i %s are replaced by the date)', 'acymailing');
