@@ -706,6 +706,14 @@ function acym_generateCountryNumber(string $name, string $defaultvalue = ''): vo
     );
 }
 
+function acym_dtextFieldButton(string $target): void
+{
+    echo '<button type="button" class="cell shrink acym__icon acym__dtext__field-button" data-acym-dtext-target="'.esc_attr($target).'">'
+         .'<i class="acymicon-code" aria-hidden="true"></i>'
+         .'<span class="show-for-sr">'.esc_html(acym_translation('ACYM_INSERT_DYNAMIC_TEXT')).'</span>'
+         .'</button>';
+}
+
 function acym_cancelButton(string $text = 'ACYM_CANCEL', string $url = '', string $class = 'button medium-6 large-shrink'): void
 {
     if (empty($url)) {

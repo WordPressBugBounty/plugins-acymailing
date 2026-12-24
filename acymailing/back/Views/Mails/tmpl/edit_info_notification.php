@@ -7,10 +7,13 @@ defined('ABSPATH') || die('Restricted Access');
 	<div class="cell<?php if (!empty($data['langChoice'])) echo ' large-7 xlarge-8'; ?>">
 		<label>
             <?php echo esc_html(acym_translation('ACYM_EMAIL_SUBJECT')); ?>
-			<input name="mail[subject]" type="text" value="<?php echo esc_attr($data['mail']->subject); ?>" <?php echo in_array(
-                $data['mail']->type,
-                [$data['mailClass']::TYPE_WELCOME, $data['mailClass']::TYPE_UNSUBSCRIBE, $data['mailClass']::TYPE_AUTOMATION]
-            ) ? 'required' : ''; ?>>
+			<div class="grid-x margin-bottom-0">
+				<input class="cell auto" name="mail[subject]" type="text" value="<?php echo esc_attr($data['mail']->subject); ?>" <?php echo in_array(
+                    $data['mail']->type,
+                    [$data['mailClass']::TYPE_WELCOME, $data['mailClass']::TYPE_UNSUBSCRIBE, $data['mailClass']::TYPE_AUTOMATION]
+                ) ? 'required' : ''; ?>>
+                <?php if ($data['editor']->hasDtextPicker()) acym_dtextFieldButton('input[name="mail[subject]"]'); ?>
+			</div>
 		</label>
 	</div>
 <?php } ?>

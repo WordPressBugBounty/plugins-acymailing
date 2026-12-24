@@ -28,7 +28,7 @@ function acym_addScript(bool $raw, string $script, array $params = []): string
             $handle,
             $script,
             $params['dependencies'],
-            '11.3.0',
+            '11.3.1',
             [
                 'in_footer' => false,
             ]

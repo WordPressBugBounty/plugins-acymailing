@@ -1,6 +1,17 @@
 <?php
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- View file, its variables are local to the include scope, not true globals.
 defined('ABSPATH') || die('Restricted Access');
+
+use AcyMailing\Helpers\EditorHelper;
+
+if (!empty($data['editorChoiceLink'])) {
+    echo '<div class="acym__content grid-x align-center '.esc_attr($data['menuClass'] ?? '').'"><div class="cell medium-10 grid-x margin-vertical-3">';
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in getEditorChoice()
+    echo EditorHelper::getEditorChoice($data['editorChoiceLink']);
+    echo '</div></div>';
+
+    return;
+}
 ?>
 	<div id="acym__editor__content" class="grid-x acym__content acym__editor__area <?php echo !empty($data['menuClass']) ? esc_attr($data['menuClass']) : ''; ?>">
 		<div class="cell grid-x grid-margin-x align-right margin-bottom-1">
@@ -35,10 +46,13 @@ defined('ABSPATH') || die('Restricted Access');
 			<div class="cell medium-auto">
 				<label>
                     <?php echo esc_html(acym_translation('ACYM_EMAIL_SUBJECT')); ?>
-					<input name="mail[subject]" type="text" value="<?php echo esc_attr($data['mail']->subject); ?>" <?php echo in_array(
-                        $data['mail']->type,
-                        [$data['mailClass']::TYPE_WELCOME, $data['mailClass']::TYPE_UNSUBSCRIBE, $data['mailClass']::TYPE_AUTOMATION]
-                    ) ? 'required' : ''; ?>>
+					<div class="grid-x margin-bottom-0">
+						<input class="cell auto" name="mail[subject]" type="text" value="<?php echo esc_attr($data['mail']->subject); ?>" <?php echo in_array(
+                            $data['mail']->type,
+                            [$data['mailClass']::TYPE_WELCOME, $data['mailClass']::TYPE_UNSUBSCRIBE, $data['mailClass']::TYPE_AUTOMATION]
+                        ) ? 'required' : ''; ?>>
+                        <?php if ($data['editor']->hasDtextPicker()) acym_dtextFieldButton('input[name="mail[subject]"]'); ?>
+					</div>
 				</label>
 			</div>
             <?php if (!empty($data['lists'])) { ?>
@@ -67,11 +81,13 @@ defined('ABSPATH') || die('Restricted Access');
                                         ?>
 									</label>
 								</div>
-								<input id="acym__mail__edit__preheader"
+								<input class="cell auto"
+								       id="acym__mail__edit__preheader"
 								       name="mail[preheader]"
 								       type="text"
 								       maxlength="255"
 								       value="<?php echo esc_attr($data['mail']->preheader ?? ''); ?>">
+                                <?php if ($data['editor']->hasDtextPicker()) acym_dtextFieldButton('#acym__mail__edit__preheader'); ?>
 							</div>
                         <?php } ?>
 						<div class="cell grid-x medium-6" id="acym__mail__edit__html__stylesheet__container">

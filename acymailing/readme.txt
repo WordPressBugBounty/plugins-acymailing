@@ -3,7 +3,7 @@ Contributors: acyba
 Tags: automation, Contact list, drag-and-drop, Email marketing, newsletter
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 11.3.0
+Stable tag: 11.3.1
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -129,26 +129,7 @@ We ask that you do not publicly disclose details until we have agreed on a discl
 
 == Changelog ==
 
-= 11.3.0 - December 22, 2026 =
-* [Medium] A subscriber record and its secret key could be disclosed to a site account registered with the same email address. Subscriber records are now only matched with the site accounts they are linked to. This further improves the fix of the following security issue. [Security advisory](https://www.acymailing.com/security/cve-2026-136335-subscriber-takeover-through-site-account-creation-under-specific-circumstances/)
-* [Low] Deleting a site account could delete the subscriber record registered with the same email address if the user account sync option was enabled. Only the fully linked subscriber will be removed along with the user account now. Also related to the following security issue. [Security advisory](https://www.acymailing.com/security/cve-2026-136335-subscriber-takeover-through-site-account-creation-under-specific-circumstances/)
-* [Medium] A stored cross-site scripting through the tooltips of the Foundation library has been fixed. The front-end pages displaying an AcyMailing form could initialise that library on the whole page, so markup written by a lower-privileged content author could run scripts in the session of the visitor opening the page. [Security advisory](https://www.acymailing.com/security/cve-2026-148758-stored-cross-site-scripting-through-the-foundation-library/)
-* [Medium] An unauthenticated shortcode replacement through the archive block/widget has been patched. [Security advisory](https://www.acymailing.com/security/cve-2026-148766-unauthenticated-arbitrary-shortcode-execution-through-the-archive-block/)
-
-* Subscribers whose record is not linked to their site account now receive an identification email before changing their subscriptions, and the archive is no longer personalised for them.
-* Page loading speed has been improved for the user profile form.
-* A new option in the advanced queue process settings lets you disable the scheduled task created on your website.
-* The design of the emails listing in a follow-up has been improved.
-
-* Subscribers can be deleted again through the REST API and the bounce rules.
-* The scheduled task created on your website is now removed when the automated tasks are deactivated, and the option disabling it in the advanced queue process settings is taken into account.
-* Anchor links work again in the online version of a campaign.
-* A security has been added on automations to handle ones with a large number of OR blocks.
-* Fixed the add and subtract operators in the set user value automations action.
-* Sending a test of the main version of a multilingual campaign now sends that version, instead of the version matching the language of the test recipient.
-* The online version of a campaign now has the correct width on mobile devices.
-* The content of the ACF fields of an article is not repeated several times anymore in the emails of a multilingual campaign.
-* The texts AcyMailing adds in an email, like the "Read more" link of an article, are now translated in the language of the version being sent, instead of the language of the WordPress profile of the user editing or sending the campaign.
-* The licence of multilingual websites is no longer seen as invalid when it is checked outside of the administration.
+= 11.3.1 - December 24, 2026 =
+* A new block editor is available in beta to create your emails. You can choose it when creating an email, or convert your existing drag and drop emails and templates in one click. The drag and drop editor remains available.
 
 [See the whole changelog here.](https://www.acymailing.com/changelog)

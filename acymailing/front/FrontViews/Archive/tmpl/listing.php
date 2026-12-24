@@ -15,10 +15,10 @@ defined('ABSPATH') || die('Restricted Access');
 			<div id="acym__front__archive__search" class="grid-x">
                 <?php
                 if (!empty($data['paramsCMS']['widget_id'])) {
-                    echo '<input type="text" name="acym_search['.esc_attr($data['paramsCMS']['widget_id']).']" value="'.esc_attr($data['search']).'">';
+                    echo '<input type="text" name="acym_search['.esc_attr($data['paramsCMS']['widget_id']).']" value="'.esc_attr(acym_escapeShortcodes($data['search'])).'">';
                 } else {
                     ?>
-					<input type="text" name="acym_search" value="<?php echo esc_attr($data['search']); ?>">
+					<input type="text" name="acym_search" value="<?php echo esc_attr(acym_escapeShortcodes($data['search'])); ?>">
                 <?php }
                 $disableSearch = '';
                 if (isset($data['disableButtons']) && $data['disableButtons']) {

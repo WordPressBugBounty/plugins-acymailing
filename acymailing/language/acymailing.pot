@@ -1,13 +1,619 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AcyMailing 11.3.0\n"
+"Project-Id-Version: AcyMailing 11.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acymailing\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22\n"
+"POT-Creation-Date: 2026-12-24\n"
 "X-Domain: acymailing\n"
 
+
+msgid "Dark mode"
+msgstr ""
+
+msgid "Send a dark version"
+msgstr ""
+
+msgid "Applies to the email background and to the text and links of the Typography section. Colors set on a block (buttons, containers) are kept as they are."
+msgstr ""
+
+msgid "Link color"
+msgstr ""
+
+msgid "Block"
+msgstr ""
+
+msgid "Pick a tag below"
+msgstr ""
+
+msgid "Split into columns"
+msgstr ""
+
+msgid "Replace the icons used by the social blocks of your emails. The new icon applies to the whole website."
+msgstr ""
+
+msgid "Pick an item above for these options to apply."
+msgstr ""
+
+msgid "A custom view imposes the layout: the options below have no effect."
+msgstr ""
+
+msgid "Add a link"
+msgstr ""
+
+msgid "Horizontal"
+msgstr ""
+
+msgid "Vertical"
+msgstr ""
+
+msgid "Delete the table"
+msgstr ""
+
+msgid "Delete the column"
+msgstr ""
+
+msgid "Delete the row"
+msgstr ""
+
+msgid "Insert a column on the right"
+msgstr ""
+
+msgid "Insert a column on the left"
+msgstr ""
+
+msgid "Insert a row below"
+msgstr ""
+
+msgid "Insert a row above"
+msgstr ""
+
+msgid "Table"
+msgstr ""
+
+msgid "Insert an image"
+msgstr ""
+
+msgid "Text direction"
+msgstr ""
+
+msgid "The block will become an HTML block: its options will no longer be available. Continue?"
+msgstr ""
+
+msgid "Column widths (out of 12)"
+msgstr ""
+
+msgid "Uppercase"
+msgstr ""
+
+msgid "Lowercase"
+msgstr ""
+
+msgid "Capitalize each word"
+msgstr ""
+
+msgid "Justify"
+msgstr ""
+
+msgid "Left to right"
+msgstr ""
+
+msgid "Right to left"
+msgstr ""
+
+msgid "Add a block"
+msgstr ""
+
+msgid "Save as a custom zone"
+msgstr ""
+
+msgid "Paste a video URL in the side panel to load its thumbnail"
+msgstr ""
+
+msgid "Hello friend"
+msgstr ""
+
+msgid "My new text block"
+msgstr ""
+
+msgid "Hello world"
+msgstr ""
+
+msgid "123 Main Street, Your City"
+msgstr ""
+
+msgid "Your newsletter title"
+msgstr ""
+
+msgid "Modern sans-serif"
+msgstr ""
+
+msgid "Book sans-serif"
+msgstr ""
+
+msgid "Organic sans-serif"
+msgstr ""
+
+msgid "Geometric sans-serif"
+msgstr ""
+
+msgid "Heavy sans-serif"
+msgstr ""
+
+msgid "Rounded sans-serif"
+msgstr ""
+
+msgid "Modern serif"
+msgstr ""
+
+msgid "Book serif"
+msgstr ""
+
+msgid "Monospace"
+msgstr ""
+
+msgid "Closing tag"
+msgstr ""
+
+msgid "Opening tag"
+msgstr ""
+
+msgid "The options of this block are not available in this context (%s). It is kept as is."
+msgstr ""
+
+msgid "Direct unsubscribe (1 click)"
+msgstr ""
+
+msgid "Unsubscribes in one click, without the confirmation page. The List-Unsubscribe header is added either way."
+msgstr ""
+
+msgid "Display the archive inside your website template"
+msgstr ""
+
+msgid "New editor"
+msgstr ""
+
+msgid "Beta"
+msgstr ""
+
+msgid "Edit your email as blocks, in beta"
+msgstr ""
+
+msgid "The current editor"
+msgstr ""
+
+msgid "Which editor do you want to create this email with?"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Drag & drop"
+msgstr ""
+
+msgid "HTML"
+msgstr ""
+
+msgid "Styles"
+msgstr ""
+
+msgid "Resize pictures"
+msgstr ""
+
+msgid "Highlight color"
+msgstr ""
+
+msgid "Clear color"
+msgstr ""
+
+msgid "Match email settings"
+msgstr ""
+
+msgid "%s block"
+msgstr ""
+
+msgid "Failed to load %s."
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Heading"
+msgstr ""
+
+msgid "Html"
+msgstr ""
+
+msgid "Media"
+msgstr ""
+
+msgid "Container"
+msgstr ""
+
+msgid "Divider"
+msgstr ""
+
+msgid "Spacer"
+msgstr ""
+
+msgid "Social"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Italic"
+msgstr ""
+
+msgid "Underline"
+msgstr ""
+
+msgid "Strikethrough"
+msgstr ""
+
+msgid "Numbered list"
+msgstr ""
+
+msgid "Insert link"
+msgstr ""
+
+msgid "Remove link"
+msgstr ""
+
+msgid "Clear formatting"
+msgstr ""
+
+msgid "Text to display"
+msgstr ""
+
+msgid "Leave empty to use URL"
+msgstr ""
+
+msgid "Indent"
+msgstr ""
+
+msgid "Outdent"
+msgstr ""
+
+msgid "Inline format"
+msgstr ""
+
+msgid "Block format"
+msgstr ""
+
+msgid "Text transform"
+msgstr ""
+
+msgid "Letter spacing"
+msgstr ""
+
+msgid "Click on the text to edit. Select text to apply inline formatting."
+msgstr ""
+
+msgid "Contain"
+msgstr ""
+
+msgid "X"
+msgstr ""
+
+msgid "Y"
+msgstr ""
+
+msgid "Global"
+msgstr ""
+
+msgid "Rounded"
+msgstr ""
+
+msgid "CTA"
+msgstr ""
+
+msgid "Unsub"
+msgstr ""
+
+msgid "Redirection URL (optional)"
+msgstr ""
+
+msgid "The confirmation link will be generated automatically at send time."
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Xs"
+msgstr ""
+
+msgid "Sm"
+msgstr ""
+
+msgid "Md"
+msgstr ""
+
+msgid "Lg"
+msgstr ""
+
+msgid "Rectangle"
+msgstr ""
+
+msgid "Pill"
+msgstr ""
+
+msgid "Border width"
+msgstr ""
+
+msgid "Button color"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Columns gap"
+msgstr ""
+
+msgid "Column %s background"
+msgstr ""
+
+msgid "Background image URL"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "Thickness"
+msgstr ""
+
+msgid "Use the Configure tab to set up this block."
+msgstr ""
+
+msgid "Loading preview…"
+msgstr ""
+
+msgid "Social networks"
+msgstr ""
+
+msgid "Add network"
+msgstr ""
+
+msgid "Icon size"
+msgstr ""
+
+msgid "Spacing"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Heading %s"
+msgstr ""
+
+msgid "HTML ID (optional)"
+msgstr ""
+
+msgid "Source URL"
+msgstr ""
+
+msgid "Click through URL"
+msgstr ""
+
+msgid "GIF"
+msgstr ""
+
+msgid "Unsplash"
+msgstr ""
+
+msgid "Video URL"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Browse"
+msgstr ""
+
+msgid "Invalid video URL. Supports YouTube, Vimeo, Dailymotion."
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Block not found"
+msgstr ""
+
+msgid "Click on a block to inspect."
+msgstr ""
+
+msgid "Block with id %s was not found. Click on a block to reset."
+msgstr ""
+
+msgid "Email canvas"
+msgstr ""
+
+msgid "Color palette"
+msgstr ""
+
+msgid "Border radius"
+msgstr ""
+
+msgid "Top margin"
+msgstr ""
+
+msgid "Bottom margin"
+msgstr ""
+
+msgid "Left margin"
+msgstr ""
+
+msgid "Right margin"
+msgstr ""
+
+msgid "Content margins"
+msgstr ""
+
+msgid "Typography"
+msgstr ""
+
+msgid "Element"
+msgstr ""
+
+msgid "Custom CSS"
+msgstr ""
+
+msgid "Stylesheet"
+msgstr ""
+
+msgid "Font size"
+msgstr ""
+
+msgid "Font style"
+msgstr ""
+
+msgid "Backdrop color"
+msgstr ""
+
+msgid "Canvas color"
+msgstr ""
+
+msgid "Browse media"
+msgstr ""
+
+msgid "Color %s"
+msgstr ""
+
+msgid "Dynamic link"
+msgstr ""
+
+msgid "List item (li)"
+msgstr ""
+
+msgid "HTML output"
+msgstr ""
+
+msgid "JSON output"
+msgstr ""
+
+msgid "Download JSON file"
+msgstr ""
+
+msgid "Import JSON"
+msgstr ""
+
+msgid "Paste the JSON of an email exported with the 'Download JSON file' button."
+msgstr ""
+
+msgid "Invalid JSON"
+msgstr ""
+
+msgid "This JSON is not an email of the editor"
+msgstr ""
+
+msgid "Photo by %s"
+msgstr ""
+
+msgid "This will override your current template."
+msgstr ""
+
+msgid "Close editor"
+msgstr ""
+
+msgid "You have unsaved changes. Are you sure you want to close the editor?"
+msgstr ""
+
+msgid "Undo (%s+Z)"
+msgstr ""
+
+msgid "Redo (%s+Shift+Z)"
+msgstr ""
+
+msgid "This block contains %s nested block(s). Delete anyway?"
+msgstr ""
+
+msgid "An image has no source"
+msgstr ""
+
+msgid "A button has no text"
+msgstr ""
+
+msgid "A button has no link"
+msgstr ""
+
+msgid "A video has no link"
+msgstr ""
+
+msgid "A video has no thumbnail (its link may not be supported), it will not appear in the email"
+msgstr ""
+
+msgid "A text contains a link without address"
+msgstr ""
+
+msgid "Some blocks look incomplete:"
+msgstr ""
+
+msgid "Save anyway?"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "All changes saved"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Discard"
+msgstr ""
+
+msgid "This email was built with the old editor. Convert its content to blocks?"
+msgstr ""
+
+msgid "Convert"
+msgstr ""
+
+msgid "The email has been converted to blocks. Review it, then save."
+msgstr ""
+
+msgid "The email has been converted, but some content could not be mapped to a block and was kept as raw HTML."
+msgstr ""
+
+msgid "Nothing could be converted from this email."
+msgstr ""
+
+msgid "Convert to the new editor"
+msgstr ""
+
+msgid "Backdrop image URL (behind the email)"
+msgstr ""
+
+msgid "Email background image URL"
+msgstr ""
+
+msgid "Select the parent zone"
+msgstr ""
+
+msgid "Reload the thumbnail"
+msgstr ""
+
+msgid "The HTML was malformed (unclosed or misplaced tags) and has been corrected."
+msgstr ""
+
+msgid "Zone background"
+msgstr ""
+
+msgid "Stack the columns on mobile"
+msgstr ""
+
+msgid "The columns stay side by side on phones and shrink to fit: check that their content is still readable"
+msgstr ""
 
 msgid "The mail server settings are not valid: the server address cannot contain spaces or braces, and the connection and security methods must be chosen from the list."
 msgstr ""
@@ -5769,6 +6375,9 @@ msgstr ""
 msgid "Only featured elements"
 msgstr ""
 
+msgid "Exclude articles already inserted by a block above"
+msgstr ""
+
 msgid "Start from empty template"
 msgstr ""
 
@@ -7014,9 +7623,6 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-msgid "New"
-msgstr ""
-
 msgid "Please enable the javascript to submit this form"
 msgstr ""
 
@@ -7537,12 +8143,6 @@ msgid "Unsubscribe button text"
 msgstr ""
 
 msgid "Display mode"
-msgstr ""
-
-msgid "Horizontal"
-msgstr ""
-
-msgid "Vertical"
 msgstr ""
 
 msgid "Tableless"

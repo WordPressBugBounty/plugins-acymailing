@@ -59,6 +59,7 @@ $isAbTest = !empty($data['abtest']);
 		<input type="hidden" name="versions[main][autosave]" value="">
 		<input type="hidden" name="versions[main][settings]" value="">
 		<input type="hidden" name="versions[main][stylesheet]" value="">
+		<input type="hidden" name="versions[main][content_json]" value="">
 	</div>
     <?php
     $versions = $isAbTest ? $data['versions'] : $data['languages'];
@@ -102,6 +103,7 @@ $isAbTest = !empty($data['abtest']);
 			<input type="hidden" name="versions[<?php echo esc_attr($version->code); ?>][autosave]" value="<?php echo esc_attr($version->autosave); ?>">
 			<input type="hidden" name="versions[<?php echo esc_attr($version->code); ?>][settings]" value="<?php echo esc_attr($version->settings); ?>">
 			<input type="hidden" name="versions[<?php echo esc_attr($version->code); ?>][stylesheet]" value="<?php echo esc_attr($version->stylesheet); ?>">
+			<input type="hidden" name="versions[<?php echo esc_attr($version->code); ?>][content_json]" value="<?php echo htmlspecialchars($version->content_json ?? '', ENT_QUOTES, 'UTF-8'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped without acym_escape on purpose: it never re-encodes entities, and this value must reach the JS byte for byte. ?>">
 		</div>
         <?php
     }
